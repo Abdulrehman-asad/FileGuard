@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FileGuard{% endblock %} · FileGuard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">FG</span><span>File<span class="brand-accent">Guard</span><small>FILE INTEGRITY MONITOR</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <a class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link {% if request.endpoint in ['scan_result','run_scan'] %}active{% endif %}" href="{{ url_for('dashboard') }}#new-scan"><span class="nav-icon">⌕</span> Manual Scan</a>
+        <a class="nav-link {% if request.endpoint == 'history' %}active{% endif %}" href="{{ url_for('history') }}"><span class="nav-icon">◷</span> Scan History</a>
+      </nav>
+      <div class="sidebar-bottom"><div class="local-card"><span class="pulse-dot"></span><div><strong>Local protection</strong><small>Processing on this device</small></div></div><div class="sidebar-foot">FileGuard · {{ current_year }}<br><span>Integrity starts with visibility.</span></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">SECURITY WORKSPACE</span><div class="topbar-title">File Integrity Monitor</div></div><div class="topbar-right"><span class="local-pill"><span class="pulse-dot"></span> LOCAL SESSION</span><div class="avatar">FG</div></div></header>
+      <section class="page-content">
+        {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}<button type="button" class="flash-close" aria-label="Dismiss">×</button></div>{% endfor %}</div>{% endif %}{% endwith %}
+        {% block content %}{% endblock %}
+      </section>
+      <footer class="footer">© {{ current_year }} FileGuard <span>·</span> Your files. Your device. Your control.</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body></html>
